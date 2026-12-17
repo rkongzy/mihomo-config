@@ -29,17 +29,19 @@ dns:
   enable: true
   ipv6: true
   enhanced-mode: redir-host
-  # 默认用系统 DNS
+  # 默认用阿里和腾讯的 IP 版 DoH，避免 macOS 等平台开 TUN 时 system DNS 回环
   nameserver:
-    - system
+    - https://223.5.5.5/dns-query
+    - https://1.12.12.12/dns-query
   # 国外域名走国外 DNS，经「代理」组查询，防污染也不泄露
   nameserver-policy:
     'geosite:geolocation-!cn':
       - 'https://1.1.1.1/dns-query#代理'
       - 'https://8.8.8.8/dns-query#代理'
-  # 解析节点域名用系统 DNS，避免先有鸡还是先有蛋的问题
+  # 解析节点域名用纯 IP 国内 DNS，冷启动最快且不依赖代理
   proxy-server-nameserver:
-    - system
+    - 223.5.5.5
+    - 119.29.29.29
 
 # redir-host 下 DNS 没经过 mihomo 时（浏览器自带 DoH、发往局域网的 DNS 等），靠嗅探拿回域名
 sniffer:
